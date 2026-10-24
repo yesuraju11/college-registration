@@ -1,0 +1,73 @@
+
+---- Add Teachers--------
+Link : http://localhost:8765/infyCollege/addTeachers
+
+{
+        "fname": "Mukesh",
+        "emailId": "mukesh@gmail.com",
+        "contact": "9087654321",
+        "password": "Muk@123",
+        "subject": "Computer",
+        "department": "MCA",
+        "designation": "Teacher",
+        "gender": "Male",
+        "experience": "1",
+        "joiningDate": "2025-06-05",
+        "address":"Hyd"
+    }
+    
+ -----Get All Teachers ------------
+ Link : http://localhost:8765/infyCollege/allTeachers   
+ 
+ -------- Add Student ------------
+ Link : http://localhost:8765/infyCollege/addStudent
+ 
+ {
+        "fname": "Raja",
+        "emailId": "raja@gmail.com",
+        "contact": "7890654321",
+        "password": "Raj@123",
+        "courses": "MCA",
+        "gender": "Male",
+        "dob": "2000-01-03",
+        "joiningDate": "2025-05-04",
+        "year": "1",
+        "fee": "25000",
+        "address":"Plk"
+ }
+ 
+ ------ Get All Students --------
+ Link : http://localhost:8765/infyCollege/allStudents
+ 
+ 
+ --- Teacher Login------
+ Link : POST : http://localhost:8765/infyCollege/teacherLogin
+ {
+    "emailId": "mahesh@gmail.com",
+        "password": "Mahesh@123"
+}
+
+---- Student Login -------
+
+Link : POST : http://localhost:8765/infyCollege/studentLogin
+
+{
+         "emailId": "raja@gmail.com",
+        "password": "Raj@123"
+}
+
+------ Students filter by courses ----------
+
+Link : GET : http://localhost:8765/infyCollege/studentCourse
+
+{
+	 "courses": "MCA"
+}
+
+----- Teacher Filter By Department ---------
+
+Link : GET : http://localhost:8765/infyCollege/teacherDepartment
+
+{
+	  "department": "MCA"
+}
