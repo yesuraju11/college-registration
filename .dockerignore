@@ -1,0 +1,6 @@
+.git
+.idea
+.settings
+target
+log
+*.iml

@@ -2,6 +2,10 @@ package com.infy.api;
 
 import java.util.List;
 
+import com.infy.dto.ApiResponse;
+import java.time.LocalDateTime;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,43 +30,76 @@ import jakarta.validation.Valid;
 @CrossOrigin("*")
 public class TeacherApi {
 	
+	private static final Logger logger = LogManager.getLogger(TeacherApi.class);
+
 	@Autowired
 	private TeacherService teacherService;
 	
-	@PostMapping("/addTeachers")
-	public ResponseEntity<String> addTeacher(@Valid @RequestBody TeacherDto dto) throws InfyCollegeException
+	@PostMapping("/add-teachers")
+	public ResponseEntity<ApiResponse> addTeacher(@Valid @RequestBody TeacherDto dto) throws InfyCollegeException
 	{
+		logger.info("Request received to add a teacher");
 		String message=teacherService.addNewTeacher(dto);
-		return new ResponseEntity<>(message,HttpStatus.CREATED);
+		logger.info("Teacher added successfully");
+		ApiResponse response = new ApiResponse("Teacher added successfully", true,
+				String.valueOf(HttpStatus.CREATED.value()), "/infyCollege/add-teachers",
+				HttpStatus.CREATED, LocalDateTime.now(), message);
+		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 		
 	}
 	
-	@GetMapping("/allTeachers")
-	public ResponseEntity<List<TeacherDto>> getAllTheachers() throws InfyCollegeException
+	@GetMapping("/all-teachers")
+	public ResponseEntity<ApiResponse> getAllTheachers() throws InfyCollegeException
 	{
+		logger.info("Request received to get all teachers");
 		List<TeacherDto> teachersDtos=teacherService.getTeachers();
-		return new ResponseEntity<List<TeacherDto>>(teachersDtos, HttpStatus.OK);
+		logger.info("Retrieving all teachers");
+		ApiResponse response = new ApiResponse("Teachers retrieved successfully", true,
+				String.valueOf(HttpStatus.OK.value()), "/infyCollege/all-teachers",
+				HttpStatus.OK, LocalDateTime.now(), teachersDtos);
+		return ResponseEntity.ok(response);
 		
 	}
 	
-	@PostMapping("/teacherLogin")
-	public ResponseEntity<TeacherDto> getTeacherLogIn(@RequestBody TeacherDto dto) throws InfyCollegeException
-	{
-		TeacherDto teacherDto=teacherService.getTeacherData(dto);
-		return new ResponseEntity<TeacherDto>(teacherDto,HttpStatus.OK);
+	@PostMapping("/teacher-login")
+	public ResponseEntity<ApiResponse> getTeacherLogIn(@RequestBody TeacherDto dto)
+			throws InfyCollegeException {
+		TeacherDto teacherDto = teacherService.getTeacherData(dto);
+		teacherDto.setPassword(null); // Never return the password in the response
+
+		ApiResponse response = new ApiResponse(
+				"Teacher login successful",
+				true,
+				String.valueOf(HttpStatus.OK.value()),
+				"/infyCollege/teacher-login",
+				HttpStatus.OK,
+				LocalDateTime.now(),
+				teacherDto
+		);
+
+		logger.info("Teacher login successful");
+		return ResponseEntity.ok(response);
 	}
 	
-	@GetMapping("/teacherDepartment/{department}")
-	public ResponseEntity<List<TeacherDto>> getStudentsUsingCourse(@PathVariable Courses department) throws InfyCollegeException
+	@GetMapping("/teacher-department/{department}")
+	public ResponseEntity<ApiResponse> getStudentsUsingCourse(@PathVariable Courses department) throws InfyCollegeException
 	{
 		List<TeacherDto> teacherDto=teacherService.getTeacherUsingDepartment(department);
-		return new ResponseEntity<>(teacherDto,HttpStatus.OK);
+		logger.info("Retrieving teachers by department");
+		ApiResponse response = new ApiResponse("Teachers retrieved successfully", true,
+				String.valueOf(HttpStatus.OK.value()),
+				"/infyCollege/teacher-department/" + department.name(),
+				HttpStatus.OK, LocalDateTime.now(), teacherDto);
+		return ResponseEntity.ok(response);
 	}
 	
-	@PutMapping("/updateTeacher")
-	public ResponseEntity<String> updateTeacher(@RequestBody TeacherDto dto) throws InfyCollegeException
+	@PutMapping("/update-teacher")
+	public ResponseEntity<ApiResponse> updateTeacher(@RequestBody TeacherDto dto) throws InfyCollegeException
 	{
 		String message=teacherService.updateTeacher(dto);
-		return new ResponseEntity<String>(message,HttpStatus.OK);
+		logger.info("Teacher updated successfully");
+		ApiResponse response = new ApiResponse(message, true, String.valueOf(HttpStatus.OK.value()),
+				"/infyCollege/update-teacher", HttpStatus.OK, LocalDateTime.now());
+		return ResponseEntity.ok(response);
 	}
 }
